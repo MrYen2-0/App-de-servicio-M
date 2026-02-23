@@ -4,10 +4,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.yuen.mtgcatalogo.features.cartas.domain.entities.Card
 import com.yuen.mtgcatalogo.features.cartas.domain.usecase.*
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 data class CardsUiState(
     val cards: List<Card> = emptyList(),
@@ -19,12 +21,14 @@ data class CardsUiState(
     val successMessage: String? = null
 )
 
-class CardViewModel(
+@HiltViewModel
+class CardViewModel @Inject constructor(
     private val getCardsUseCase: GetCardsUseCase,
     private val getCardDetailUseCase: GetCardDetailUseCase,
     private val saveCardUseCase: SaveCardUseCase,
     private val updateCardNotesUseCase: UpdateCardNotesUseCase,
-    private val deleteCardUseCase: DeleteCardUseCase
+    private val deleteCardUseCase: DeleteCardUseCase,
+    private val getMyCollectionUseCase: GetMyCollectionUseCase
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(CardsUiState())
@@ -101,8 +105,7 @@ class CardViewModel(
 
     fun loadMyCollection() {
         viewModelScope.launch {
-            val repo = com.yuen.mtgcatalogo.features.cartas.data.di.AppContainer.repository
-            repo.getMyCollection()
+            getMyCollectionUseCase()
                 .onSuccess { collection ->
                     _uiState.value = _uiState.value.copy(myCollection = collection)
                 }

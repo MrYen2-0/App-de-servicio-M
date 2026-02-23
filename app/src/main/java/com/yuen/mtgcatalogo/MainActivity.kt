@@ -17,9 +17,10 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.yuen.mtgcatalogo.features.cartas.presentation.screens.*
-import com.yuen.mtgcatalogo.features.cartas.presentation.viewmodelfactory.CardViewModelFactory
 import com.yuen.mtgcatalogo.features.cartas.presentation.viewmodels.CardViewModel
-import androidx.compose.foundation.layout.padding
+import dagger.hilt.android.AndroidEntryPoint
+
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -39,7 +40,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun MTGApp() {
     val navController = rememberNavController()
-    val viewModel: CardViewModel = viewModel(factory = CardViewModelFactory())
+    val viewModel: CardViewModel = viewModel()
     val uiState by viewModel.uiState.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
 

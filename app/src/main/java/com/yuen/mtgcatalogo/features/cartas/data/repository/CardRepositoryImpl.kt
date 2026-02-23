@@ -4,8 +4,9 @@ import com.yuen.mtgcatalogo.features.cartas.data.datasource.remote.MtgApiService
 import com.yuen.mtgcatalogo.features.cartas.data.mapper.CardMapper
 import com.yuen.mtgcatalogo.features.cartas.domain.entities.Card
 import com.yuen.mtgcatalogo.features.cartas.domain.repository.CardRepository
+import javax.inject.Inject
 
-class CardRepositoryImpl(
+class CardRepositoryImpl @Inject constructor(
     private val apiService: MtgApiService
 ) : CardRepository {
 
